@@ -258,6 +258,7 @@ def booking(request):
         h= request.POST.get('destination')
         en=Booking(location=g,destination=h)
         en.save()
+        return redirect('/')
    return render(request,'booking.html')
 
 def contactus(request):
