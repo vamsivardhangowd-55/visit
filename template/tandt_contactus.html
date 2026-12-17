@@ -1,0 +1,137 @@
+<html> 
+	{% load static %}
+<body>
+	<style>
+		.main-list {
+  float: right;
+  font-variant: small-caps;
+  list-style-type: none;
+  margin-top: 20px;
+  margin-right: 10px;
+}
+@media screen and (max-width: 1000px) {
+  .main-list {
+    font-size: 17px;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .main-list {
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 650px) {
+  .main-list {
+    font-size: 7px;
+    font-weight: bold;
+  }
+}
+
+.main-list-item {
+  display: inline-block;
+}
+
+.main-list-item a {
+  text-decoration: none;
+  color: black;
+  border: 1px solid transparent;
+  padding: 5px 20px;
+  transition: 0.7s ease;
+}
+
+.main-list-item a:hover {
+  background-color: rgb(89, 73, 46);
+}
+
+.active {
+  background-color: rgb(89, 73, 46);
+}
+
+.history-list {
+  margin-left: 40px;
+}
+
+.history-list a {
+  text-decoration: none;
+}
+		body
+		{
+			background: url("/static/image/contact-us.jpg");
+			background-color: bisque;
+			font-weight: bolder;
+		}
+		a{
+			text-decoration: none;
+		}
+		form{
+			font-family: Verdana, Geneva, Tahoma, sans-serif;
+			font-weight: bolder;
+		}
+		.query_container { float:left;width:100%;}
+@media screen and (min-width: 1317px) { .query_container { max-width:300px; } }
+.query_container div { margin-top:30px;padding:10px;}
+.query_container div:first-child { border:1px solid #ddd; box-shadow:0px 0px 3px 0px #ddd;}
+.query_container div .form-container { max-width:500px;margin:0 auto; }
+.query_container div .form-container label { display:block;padding:20px;font-weight:normal; }
+.query_container div .form-container label div { margin-top:6px;padding:10px;border:1px solid #ccc; }
+.query_container div .form-container a { margin:20px;display:block;padding:10px;border-radius:4px;background-color:#008AB8;color:#fff;text-align:center; }
+.query_container .call-link { position:relative;display:block;margin:10px;margin-top:10px;padding:10px;border-radius:5px;background-color:#d00;font-weight:bold;color:#fff;text-align:center; }
+.query_container .title { display:block;margin:20px;padding:7px 20px;line-height:30px;border-bottom:1px solid #eee;background-color:#fff;font-size:19px;font-weight:bold;color:#555;text-align:center;text-transform:uppercase; }
+	</style>
+	<nav>
+        <div class="main">
+          <ul class="main-list">
+            <li class="main-list-item"><a href="{% url index.html %}">Home</a></li>
+            <li class="main-list-item">
+              <a href="{% url 'famousplaces' %}">Famous Places</a>
+            </li>
+            <li class="main-list-item">
+              <a href="{% url restaurants.html %}">Restaurants</a>
+            </li>
+            <li class="main-list-item"><a href="{% url booking.html %}">BOOK CAB</a></li>
+            <li class="active main-list-item">
+              <a href="{% url contactus.html %}">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+<div class="query_container">
+	<div>
+		<a href='tel:08050005222' class='call-link'>CONTACT US</a>
+		<span class='title'>Send Your Query</span>
+		<div class='form-container'>
+			<form id="enquiry-form" method="post" action="/contact-us">
+				<input type="hidden" name="about" value="Regarding - Cab Booking" />
+				<input type="hidden" name="is_query_submitted" value="true" />
+				<label>
+					Name
+					<div>
+						<input name="customer_name" style='width:100%;' placeholder="Enter your name" />
+					</div>
+				</label>
+				<label>
+					Mobile Number
+					<div>
+						<input name="mobile_number" style='width:100%;' placeholder="Enter your mobile number" />
+					</div>
+				</label>
+				<label>
+					Email Id
+					<div>
+						<input name="email_id" style='width:100%;' placeholder="Enter your emailid" />
+					</div>
+				</label>
+				<label>
+					Query
+					<div>
+						<textarea name="query_text" style='width:100%;' placeholder="Write your query here"></textarea>
+					</div>
+				</label>
+			</form>
+			<a href="#" onclick="javascript:document.getElementById('enquiry-form').submit();">Submit Query</a>	
+		</div>	
+	</div>	
+</div>	
+</body>
+</html>		

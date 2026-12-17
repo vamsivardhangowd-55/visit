@@ -1,0 +1,23 @@
+<html>
+    <body>
+        <style>
+            form{
+                color:purple;
+
+                border-radius: 20%;
+            }
+        </style>
+        <form method="post">
+            {% csrf_token %}
+            <label for="firstname">First Name:</label>
+            <input type="text" id="firstname" name="firstname"> <br><br>
+            <label for="lastname">Last Name:</label>
+            <input type="text" id="lastname" name="lastname"> <br><br>
+            <label for="mail">Email:</label>
+            <input type="text" id="mail" name="mail" ><br><br>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"><br><br>
+            <input type="submit" value="submit" onclick="testone()">
+
+            </form>
+    </body>

@@ -1,0 +1,102 @@
+<html>
+  {% load static %}
+<body>
+    <head>
+        <script>
+            function logged()
+            {
+                alert("You are LOGGED IN");
+            }
+            </script>
+        <style>
+          body{
+            background-image:url("/static/image/bangalore.jpg");
+            background-size: cover;
+    background-position: center;
+    overflow: hidden;
+          }
+#y{
+height:640px;
+width: 100%;
+background:rgba(0,0,0, .4); 
+float: left;
+
+
+}
+
+#l{
+height:450px;
+width: 60%;
+background:transparent; 
+float:right; 
+margin: 90px;
+border-radius: 7px ;
+box-shadow: 0 15px 25px rgb(240, 240, 245);
+
+}
+#l:hover{
+background:linear-gradient(45deg,rgba(128, 5, 5, 0.6),rgba(255,255,255, .6));
+}
+
+
+#student{
+margin:50px 50px;
+color:black;
+font-weight: bolder;
+font-family: Arial, Helvetica, sans-serif;
+
+}
+#Teacher{
+margin:50px 50px;
+color:white;
+}
+.t{
+height: 40px;
+width: 100%;
+border: 2px solid rgb(19, 1, 1);
+border-radius: 4px;
+box-sizing: border-box;
+margin-bottom: 15px;
+
+}   
+a{
+  text-decoration: none;
+  color:maroon;
+}                      
+p {
+     text-align: center;
+      padding-top: 20px;
+    font-size: 15px;
+    
+     }
+                              .para-2 {
+                                text-align: center;
+                                color: white;
+                                font-size: 15px;
+                                margin-top: -10px;
+                              }
+                              .para-2 a {
+                                color: #49c1a2;
+                              }
+
+        </style>
+    </head>
+<div id="y">
+                <div id="l">
+                    <h1 style=" text-align: center; color: #0c0300;">LOGIN</h1>
+                    <div id="student">
+                      <form method="post">
+                            {% csrf_token %}
+                            EMAIL <br><input type="text" class="t" name="lemail" id="lemail" required/><br>
+                            PASSWORD <br><input type="text"class="t" name="lpassword" id="lpassword" required/><br>
+                          
+                            <input type="submit" onclick="logged()" value="LOGIN" style="border:none;width: 103%; height: 30px; font-weight: bold; background-color: #5aa0f0;">
+                            <p class="para-2">
+                                Not have an account? <a href="{% url 'index' %}">Sign Up Here</a>
+                              </p>
+                    </div>
+                </div>
+            </div> 
+                      </form>
+            </body>
+            </html>

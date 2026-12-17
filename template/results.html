@@ -1,0 +1,21 @@
+<html>
+    <body>
+        <h1>Student Results</h1>
+<table border="5" bgcolor="pink" cellpadding="10">
+    <tr><th>Student Name</th>
+    <th>Maths Marks</th>
+    <th>Science Marks</th>
+    <th>English Marks</th>
+    <th>Total</th></tr>
+    {% for student in students %}
+    <tr>
+        <td>{{student.name}}</td>
+        <td>{{student.maths}}</td>
+        <td>{{student.science}}</td>
+        <td>{{student.english}}</td>
+        <td>{{student.maths|add:student.science|add:student.english}}</td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>

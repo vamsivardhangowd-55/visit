@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% load static %}
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambulance boooking management system</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+       #background{
+
+min-height: 1000px;
+color: skyblue;
+background: url("/static/image/sign.web");
+
+}
+#top{
+height: 35px;
+width: 100%;
+background:palegreen;
+line-height: 35px;
+padding: 0px 20px 9px 100px;
+box-sizing: border-box;
+word-spacing:10px ;
+
+}
+#menu{
+height: 65px;
+width: 100%;
+background:blue;
+
+}
+#logo{
+height: 65px;
+width: 40%;
+background:white;
+text-align: center;
+line-height: 65px;
+font-size: 40px;
+float: left;
+}
+#menu1{
+height: 65px;
+width: 60%;
+background:white;
+float: left;
+
+}
+#menu1 UL{
+list-style: none;
+padding-left: 200px;
+box-sizing: border-box;
+
+}
+#menu1 LI{
+height: 45px;
+width: 130px;
+
+text-align: center ; 
+display: inline-block; 
+line-height: 45px;
+transform: translateY(-5px);
+color: black;
+font-size: 20px;
+
+}
+#menu1 LI:hover{
+background: #2c7ad6;  
+color: white; 
+transition: all ease 1s;
+border-radius: 3px;
+}
+
+#slider{
+height:640px;
+width: 100%;
+background:url("sign.webp");
+background-size: cover;
+background-attachment: fixed;
+
+}
+
+#x{
+height:640px;
+width: 40%;
+background:rgba(0,0,0, .4); 
+float: left;
+font-size: 41PX;
+color: wheat;
+text-align: center;
+padding-top: 250px;
+box-sizing: border-box;
+}
+#y{
+height:640px;
+width: 60%;
+background:rgba(0,0,0, .4); 
+float: left;
+}
+#down{
+height: 300px;
+width: 100%;
+margin-top: 10px;
+background:darkblue;
+text-align: center;
+padding-top: 10px;
+color: white;
+}
+.footer{
+height: 20px;
+width: 100%;
+background: black;
+color: white;
+text-align: center;
+}
+    </style>
+</head>
+<body>
+    <div id="background">
+        <div id="top">
+            <a href="#" class="fa fa-envelope" style="text-decoration:none;  color: white;">
+                qurrath@gmail.com
+              </a>
+              <a href="#" class="fa fa-phone" style="text-decoration:none; color: white;">
+                +91-9902779863
+              </a>
+              <a href="#" class="fa fa-facebook" style="text-decoration:none; padding:7px; float:right; color: white;"></a>
+              <a href="#" class="fa fa-instagram" style="text-decoration:none; padding:7px; float:right; color: white;"></a>
+              <a href="#" class="fa fa-twitter" style="text-decoration:none;  padding: 7px ; float:right; color: white;"></a>
+        </div>
+        <div id="menu">
+            <div id="logo">BOOK AN AMBULANCE  <b style="color:purple ;">HEALTH-ZONE</b>
+            </div>
+            <div id="menu1">
+                <ul>
+                    <a href="{% url 'book' %}"><li class="fa fa-home">BOOK</li></a>
+                    <a href="{% url 'services' %}"><li class="fa fa-image">SERVICES</li></a>
+                    <a href="{% url 'login1' %}"><li class="fa fa-user">LOGIN</li></a>
+                    <a href="{% url 'register' %}"><li class="fa fa-registered">REGISTER</li></a>
+                </ul>
+            </div>   
+        </div>
+        <div id="slider">
+            <div id="x">HEALTH-SERVICES  <b style="color: rgb(255, 102, 0);">IN BANGALORE</b>
+            <p style="font-size: 15PX;">Emergency and madical transportation support.<br>
+            Ensuring professional medical care throughout the madical transport journey.</p>
+            </div>      
+        </div>
+        <div id="down">
+            <h3>Stay Connected</h3>
+            <a href="www.facebook.com" class="fa fa-facebook" style="text-decoration: none; padding: 10px 12px;color: white; "></a>
+            <a href="https://www.instagram.com/qurrath.ul.ain/" class="fa fa-instagram" style="text-decoration: none; padding: 10px 12px;color: white;"></a>
+            <a href="www.twitter.com" class="fa fa-twitter" style="text-decoration: none; padding: 10px 12px;color: white;"></a>
+            <h2>Contact Address</h2>
+            <a href="#" class="fa fa-home" style="text-decoration: none; padding: 10px 12px;color: white; ">
+                BANGALORE
+                PIN CODE:560029
+            </a> <br>
+            <a href="#" class="fa fa-phone" style="text-decoration: none; padding: 10px 12px;color: white;">
+              +91-9902779863
+            </a> <br>
+            <a href="#" class="fa fa-envelope" style="text-decoration: none; padding: 10px 12px; color:white;">
+              qurrath@gmail.com
+              </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<html>
+    <body>
+        <h1>Django Simple Login</h1>
+        <h5>Login</h5>
+    <form method="post">
+        {% csrf_token %}
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username"> <br><br>
+        <label for="username">Password</label>
+        <input type="password" id="password" name="password"><br><br>
+        <input type="submit" value="login" onclick="login()">
+    
+    </form>
+    </body>
+    </html>
+    <script>
+        function login()
+        {
+            alert("Successfully Logged in")
+        }
+    </script>

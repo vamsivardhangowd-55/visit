@@ -1,0 +1,32 @@
+<html>
+    {% load static %} 
+    <style>
+        a{
+            text-decoration: none;
+        }
+    </style>
+    <body>
+        <table width="10%">
+            <tr>
+                <td><img src="{% static 'image/logo.webp' %}"></td>
+                <td><img src="{% static 'image/logo.webp' %}"></td>
+                <td><img src="{% static 'image/logo.webp' %}"></td>
+            </tr>
+            <tr>
+                <td bgcolor="pink"><h3 align="center"><a href="{% url 'logo' %}">Main Dishes</a></h3></td> 
+                <td bgcolor="pink"><h3 align="center"><a href="{% url 'logo' %}">Snacks</a></h3></td> 
+                <td bgcolor="pink"><h3 align="center"><a href="{% url 'logo' %}">Drinks</a></h3></td> 
+            </tr>
+            <tr>
+                <td><img src="{% static 'image/logo.webp' %}"></td>
+                <td><img src="{% static 'image/logo.webp' %}"></td>
+                <td><img src="{% static 'image/logo.webp' %}"></td>
+            </tr>
+            <tr>
+                <td bgcolor="pink"><h3 align="center"><a href="{% url 'logo' %}">Sount Dishes</a></h3></td> 
+                <td bgcolor="pink"><h3 align="center"><a href="{% url 'logo' %}">North Dishes</a></h3></td> 
+                <td bgcolor="pink"><h3 align="center"><a href="{% url 'logo' %}">Western Dishes</a></h3></td> 
+            </tr>
+        </table>
+    </body>
+</html>
