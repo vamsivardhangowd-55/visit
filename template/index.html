@@ -329,10 +329,12 @@ margin-top:5px;
 }
 .signup-box {
   width: 360px;
-  height: 400px;
+  min-height: 400px;
+  height: auto;
   margin: auto;
+  padding-bottom: 20px;
   background-color: transparent;
-  border-color: 2px white;
+  border: 2px solid white;
   border-radius: 3px;
   align-content:  center;
   position:absolute;
@@ -363,7 +365,7 @@ h4 {
 form {
   width: 300px;
   margin-left: 20px;
-  height: 500px;
+  height: auto;
 }
 
 form label {
@@ -375,7 +377,6 @@ form label {
 form input {
   width: 100%;
   padding: 7px;
-  border: none;
   border: 1px solid gray;
   border-radius: 6px;
   outline: none;
@@ -441,7 +442,7 @@ a{
     <div class="signup-box">
       <h1>Sign Up</h1>
       
-  <form method="post">
+  <form method="post" onsubmit="log()">
         {% csrf_token %}
         <label>Name</label>
         <input type="text" placeholder="Your Name" name="suname" id="suname" required/>
@@ -449,7 +450,7 @@ a{
         <input type="email" placeholder="Your Email" name="suemail" id="suemail" required/>
         <label>Password</label>
         <input type="password" placeholder="Password" name="supassword" id="supassword" required/>
-        <input type="submit" value="REGISTER" onclick="log()">
+        <input type="submit" value="REGISTER">
       <p class="para-2">
         Already have an account? <a href="{% url 'signin' %}">Login here</a>
       </p>
@@ -490,7 +491,7 @@ a{
             target="_blank"
             ><i class="fab fa-linkedin"></i
           ></a>
-          <a href="/https://www.instagram.com/qurrath.ul.ain/" target="_blank"
+          <a href="https://www.instagram.com/qurrath.ul.ain/" target="_blank"
             ><i class="fab fa-instagram"></i
           ></a>
           <a href="https://github.com/qurrath-0/" target="_blank"

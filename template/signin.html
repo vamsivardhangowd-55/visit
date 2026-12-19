@@ -1,7 +1,10 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
   {% load static %}
-<body>
     <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Login</title>
         <script>
             function logged()
             {
@@ -81,22 +84,23 @@ p {
 
         </style>
     </head>
+<body>
 <div id="y">
                 <div id="l">
                     <h1 style=" text-align: center; color: #0c0300;">LOGIN</h1>
                     <div id="student">
-                      <form method="post">
+                      <form method="post" onsubmit="logged()">
                             {% csrf_token %}
-                            EMAIL <br><input type="text" class="t" name="lemail" id="lemail" required/><br>
-                            PASSWORD <br><input type="text"class="t" name="lpassword" id="lpassword" required/><br>
+                            EMAIL <br><input type="email" class="t" name="lemail" id="lemail" required/><br>
+                            PASSWORD <br><input type="password" class="t" name="lpassword" id="lpassword" required/><br>
                           
-                            <input type="submit" onclick="logged()" value="LOGIN" style="border:none;width: 103%; height: 30px; font-weight: bold; background-color: #5aa0f0;">
+                            <input type="submit" value="LOGIN" style="border:none;width: 103%; height: 30px; font-weight: bold; background-color: #5aa0f0;">
                             <p class="para-2">
                                 Not have an account? <a href="{% url 'index' %}">Sign Up Here</a>
                               </p>
+                      </form>
                     </div>
                 </div>
             </div> 
-                      </form>
             </body>
             </html>

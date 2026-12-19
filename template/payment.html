@@ -1,5 +1,10 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
     {% load static %}
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Make Online Payment</title>
     <style>
         body {
   background-image: linear-gradient(-90deg, #E6E2AF 0%, #002F2F 100%);
@@ -67,24 +72,26 @@ input::-webkit-input-placeholder {
     <script>
       function pay()
       {
-        alert("Payment Successfull")
+        alert("Payment Successful");
       }
     </script>
+    </head>
     <body>
         <section class="component">
             <div class="credit-card">
               <h2>Make Online Payment</h2>
-              <form method="post">
+              <form method="post" onsubmit="pay()">
                 {% csrf_token %}
-                <input type="text" placeholder="NAME" name="name"/>
-                <div class="line"><input type="text" placeholder="CARD" name="card" id="card" />
-                     <input type="text" placeholder="NUMBER" name="number" id="number"/> <input type="text" /> 
-                     <input type="text" /></div>
+                <input type="text" placeholder="NAME" name="name" required/>
                 <div class="line">
-                  <input class="litle" type="text" placeholder="EXPIRY" name="expiry" id="expiry"/>
-                  <input class="tall" type="text" placeholder="CCV" name="ccv" id="ccv"/>
+                  <input type="text" placeholder="CARD" name="card" id="card" required/>
+                  <input type="text" placeholder="NUMBER" name="number" id="number" required/>
                 </div>
-                <button type="submit" class="valid-button" onclick="pay()">PROCEED TO PAY</button>
+                <div class="line">
+                  <input class="litle" type="text" placeholder="EXPIRY" name="expiry" id="expiry" required/>
+                  <input class="tall" type="text" placeholder="CCV" name="ccv" id="ccv" required/>
+                </div>
+                <button type="submit" class="valid-button">PROCEED TO PAY</button>
               </form>
             </div>
           </section>

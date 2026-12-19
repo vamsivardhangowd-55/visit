@@ -1,14 +1,14 @@
-<html> 
+<!DOCTYPE html>
+<html lang="en">
 	{% load static %}
 	<head>
 	<meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	</head>
-<body>
+	<title>Contact Us</title>
 	<script>
 		function info()
 		{
-			alert("Information Processed")
+			alert("Information Processed");
 		}
 	</script>
 	<style>
@@ -89,7 +89,6 @@
 			background-color: bisque;
 			font-weight: bolder;
 			background-size: cover;
-			background-image: -webkit-image-set();
 		}
 		a{
 			text-decoration: none;
@@ -109,7 +108,8 @@
 .query_container .call-link { position:relative;display:block;margin:10px;margin-top:10px;padding:10px;border-radius:5px;background-color:#d00;font-weight:bold;color:#fff;text-align:center; }
 .query_container .title { display:block;margin:20px;padding:7px 20px;line-height:30px;border-bottom:1px solid #eee;background-color:#fff;font-size:19px;font-weight:bold;color:#555;text-align:center;text-transform:uppercase; }
 	</style>
-	</style>
+	</head>
+<body>
 	<nav>
         <div class="main">
           <ul class="main-list">
@@ -132,26 +132,26 @@
 		<a href='tel:08050005222' class='call-link'>CONTACT US</a>
 		<span class='title'>Send Your Query</span>
 		<div class='form-container'>
-			<form id="enquiry-form" method="post">
+			<form id="enquiry-form" method="post" onsubmit="info()">
 				{% csrf_token %}
 				<input type="hidden" name="about" value="Regarding - Cab Booking" />
 				<input type="hidden" name="is_query_submitted" value="true" />
 				<label>
 					Name
 					<div>
-						<input name="customer_name" id="customer_name" style='width:100%;' placeholder="Enter your name"  required/>
+						<input type="text" name="customer_name" id="customer_name" style='width:100%;' placeholder="Enter your name"  required/>
 					</div>
 				</label>
 				<label>
 					Mobile Number
 					<div>
-						<input name="mobile_number" id="mobile_number" style='width:100%;' placeholder="Enter your mobile number" required/>
+						<input type="tel" name="mobile_number" id="mobile_number" style='width:100%;' placeholder="Enter your mobile number" required/>
 					</div>
 				</label>
 				<label>
 					Email Id
 					<div>
-						<input name="email_id" id="email_id" style='width:100%;' placeholder="Enter your emailid" required/>
+						<input type="email" name="email_id" id="email_id" style='width:100%;' placeholder="Enter your emailid" required/>
 					</div>
 				</label>
 				<label>
@@ -161,7 +161,7 @@
 					</div>
 				</label>
 				<div id="container">
-                <button onclick="info()">Submit query</button>
+                <button type="submit">Submit query</button>
 				</div>
 			</form>
 		</div>	

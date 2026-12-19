@@ -1,21 +1,25 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
   {% load static %}
     <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Book Cab</title>
       <script>
-        function confirm()
+        function confirmBooking()
         {
-          alert("Information Processed")
+          alert("Information Processed");
         }
       </script>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
     *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
-@import url('https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
 body{
     font-family: 'Montserrat', sans-serif;
@@ -614,8 +618,7 @@ input[type='text']:focus {
 }
 
 .section-hero {
-  background-image: linear-gradient(rgba(3, 4, 94, 0.5), rgba(2, 61, 138, 0.6)),
-    url('../img/header-bg-img.jpg');
+  background-image: linear-gradient(rgba(3, 4, 94, 0.5), rgba(2, 61, 138, 0.6));
   height: max(100vh, 60rem);
   background-position: center;
   background-size: cover;
@@ -668,7 +671,6 @@ input[type='text']:focus {
 
 .section-offer {
   padding: var(--section-padding);
-  background: url('../img/offer-img.jpg') fixed no-repeat center;
   background-size: cover;
   position: relative;
   color: #fff;
@@ -782,50 +784,47 @@ input[type='text']:focus {
     </nav>
 
         <section class="section-search">
-            <div class="container search-box">
-              <div class="wrapper">
-                <h3>Location</h3>
-                <div class="custom-select">
-                  <form method="post">
-                    {% csrf_token %}
-                  
-                  <select name="location">
-                    <option value="BANGALORE">BANGALORE</option>
-                    <option value="BIDAR">BIDAR</option>
-                    <option value="KALABURGI">KALABURGI</option>
-                    <option value="VIJAYPURA">VIJAYPURA</option>
-                    <option value="KODAGU">KODAGU</option>
-                    <option value="MYSURU">MYSURU</option>
-                    <option value="MANDYA">MANDYA</option>
-                    <option value="KOLAR">KOLAR</option>
-                    <option value="TUMKUR">TUMKUR</option>
-                    <option value="KODAGU">KODAGU</option>
-                  </select>
-                  <span class="arrow"></span>
+            <form method="post" onsubmit="confirmBooking()">
+              {% csrf_token %}
+              <div class="container search-box">
+                <div class="wrapper">
+                  <h3>Location</h3>
+                  <div class="custom-select">
+                    <select name="location">
+                      <option value="BANGALORE">BANGALORE</option>
+                      <option value="BIDAR">BIDAR</option>
+                      <option value="KALABURGI">KALABURGI</option>
+                      <option value="VIJAYPURA">VIJAYPURA</option>
+                      <option value="KODAGU">KODAGU</option>
+                      <option value="MYSURU">MYSURU</option>
+                      <option value="MANDYA">MANDYA</option>
+                      <option value="KOLAR">KOLAR</option>
+                      <option value="TUMKUR">TUMKUR</option>
+                    </select>
+                    <span class="arrow"></span>
+                  </div>
                 </div>
-              </div>
-    
-              <div class="wrapper">
-                <h3>Destination</h3>
-                <div class="custom-select">
-                  <select name="destination">
-                    <option value="BANGALORE">BANGALORE</option>
-                    <option value="BIDAR">BIDAR</option>
-                    <option value="KALABURGI">KALABURGI</option>
-                    <option value="VIJAYPURA">VIJAYPURA</option>
-                    <option value="KODAGU">KODAGU</option>
-                    <option value="MYSURU">MYSURU</option>
-                    <option value="MANDYA">MANDYA</option>
-                    <option value="KOLAR">KOLAR</option>
-                    <option value="TUMKUR">TUMKUR</option>
-                    <option value="KODAGU">KODAGU</option>
-                  </select>
-                  <span class="arrow"></span>
+      
+                <div class="wrapper">
+                  <h3>Destination</h3>
+                  <div class="custom-select">
+                    <select name="destination">
+                      <option value="BANGALORE">BANGALORE</option>
+                      <option value="BIDAR">BIDAR</option>
+                      <option value="KALABURGI">KALABURGI</option>
+                      <option value="VIJAYPURA">VIJAYPURA</option>
+                      <option value="KODAGU">KODAGU</option>
+                      <option value="MYSURU">MYSURU</option>
+                      <option value="MANDYA">MANDYA</option>
+                      <option value="KOLAR">KOLAR</option>
+                      <option value="TUMKUR">TUMKUR</option>
+                    </select>
+                    <span class="arrow"></span>
+                  </div>
                 </div>
+                <button type="submit" class="btn">Confirm</button>
               </div>
-              <button class="btn" onclick="confirm()">Confirm</button>
             </form>
-            </div>
           </section>
       
         <section class="food-area">

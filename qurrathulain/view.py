@@ -1,10 +1,7 @@
-from django.shortcuts import render
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from result.models import *
 
-def homepage(request):
-    return render(request,'welcome.html')
 def homepage(request):
     return render(request,'list.html')
 
@@ -18,7 +15,8 @@ def globalvariable(request):
 
 def view1(request):
     if request.method=='GET':
-     return render(request,'getto.html')
+        return render(request,'getto.html')
+    return HttpResponse('Method not allowed', status=405)
     
 def view2(request):
     if request.method=='POST':
@@ -37,17 +35,25 @@ def sum(request):
 
 def calculator(request):
    if request.method=='POST':
-      num1=request.POST['num1']
-      num2=request.POST['num2']
-      operator=request.POST['operator']
+      try:
+         num1=int(request.POST.get('num1', ''))
+         num2=int(request.POST.get('num2', ''))
+      except ValueError:
+         return render(request,'calculator.html',{'result':'Invalid number'})
+      operator=request.POST.get('operator')
       if operator=='+':
-         result=int(num1)+int(num2)
+         result=num1+num2
       elif operator=='-':
-         result=int(num1)-int(num2)
+         result=num1-num2
       elif operator=='*':
-         result=int(num1)*int(num2)
+         result=num1*num2
       elif operator=='/':
-         result=int(num1)//int(num2)
+         if num2==0:
+            result='Cannot divide by zero'
+         else:
+            result=num1//num2
+      else:
+         result='Invalid operator'
       return render(request,'calculator.html',{'result':result})
    else:
       return render(request,'calculator.html')
@@ -69,19 +75,24 @@ def atm(request):
    balance=1000
    if request.method=='POST':
       transaction_type=request.POST.get('transaction_type')
-      amount=int(request.POST.get('amount'))
       if transaction_type=='check_balance':
          message=balance
-      elif transaction_type=='deposit':
-         message = balance + amount
-      elif transaction_type=='withdraw':
-       if amount%100==0:
-         if amount>balance:
-            message="overdraft"
+      elif transaction_type in ('deposit','withdraw'):
+         try:
+            amount=int(request.POST.get('amount', ''))
+         except ValueError:
+            return render(request,'atm_transaction.html',{'message':'Invalid amount'})
+         if transaction_type=='deposit':
+            message = balance + amount
+         elif amount%100==0:
+            if amount>balance:
+               message="overdraft"
+            else:
+               message = balance - amount
          else:
-            message  = balance - amount
-       else:
-         message="multiple of 100"
+            message="multiple of 100"
+      else:
+         message="Invalid transaction type"
       return render(request,'atm_transaction.html',{'message': message}) 
    else:
        return render(request,'atm_transaction.html') 
@@ -134,15 +145,15 @@ def student(request):
       avg=total/3
       if avg>=95 and avg<=100:
          grade='A+'
-      elif avg>=75 and avg<=94:
+      elif avg>=75 and avg<95:
          grade='A'
-      elif avg>=65 and avg<=74:
-         grade='B'
-      elif avg>=50 and avg<=64:
+      elif avg>=65 and avg<75:
          grade='B+'
-      elif avg>=35 and avg<=49:
+      elif avg>=50 and avg<65:
+         grade='B'
+      elif avg>=35 and avg<50:
          grade='C'
-      elif avg>=0 and avg<=34:
+      elif avg>=0 and avg<35:
          grade='fail'
       else:
          grade='invalid'
@@ -241,8 +252,10 @@ def index(request):
         x= request.POST.get('suname')     
         y= request.POST.get('suemail')
         z= request.POST.get('supassword')
-        en=Signin(suname=x,suemail=y,supassword=z)
-        en.save()
+        if x and y and z:
+            en=Signin(suname=x,suemail=y,supassword=z)
+            en.save()
+            return redirect('/')
    return render(request,'index.html')
    
 
@@ -256,9 +269,10 @@ def booking(request):
    if request.method=="POST":       
         g= request.POST.get('location')
         h= request.POST.get('destination')
-        en=Booking(location=g,destination=h)
-        en.save()
-        return redirect('/')
+        if g and h:
+            en=Booking(location=g,destination=h)
+            en.save()
+            return redirect('/')
    return render(request,'booking.html')
 
 def contactus(request):
@@ -267,9 +281,10 @@ def contactus(request):
         d= request.POST.get('mobile_number')
         e= request.POST.get('email_id')
         f= request.POST.get('query_text')
-        en=Contactus(customer_name=c,mobile_number=d,email_id=e,query_text=f)
-        en.save()
-        return redirect('/')
+        if c and d and e and f:
+            en=Contactus(customer_name=c,mobile_number=d,email_id=e,query_text=f)
+            en.save()
+            return redirect('/')
     return render(request,'contactus.html')
 
 def payment(request):
@@ -279,8 +294,10 @@ def payment(request):
          k= request.POST.get('number')
          l= request.POST.get('expiry')
          m= request.POST.get('ccv')
-         en=Payment(name=i,card=j,number=k,expiry=l,ccv=m)
-         en.save()
+         if i and j and k and l and m:
+             en=Payment(name=i,card=j,number=k,expiry=l,ccv=m)
+             en.save()
+             return redirect('/')
    return render(request,'payment.html')
 
 def my_form(request):
@@ -294,7 +311,7 @@ def my_form(request):
 def drop(request):
    return render(request,'dropdown.html')
 
-def login1(request):
+def signin_submit(request):
    if request.method=="POST":  
         x= request.POST.get('suname')     
         y= request.POST.get('suemail')
@@ -342,9 +359,10 @@ def signin(request):
    if request.method=="POST":       
         u= request.POST.get('lemail')
         v= request.POST.get('lpassword')
-        en=Login(lemail=u,lpassword=v)
-        en.save()
-        return redirect('/')
+        if u and v:
+            en=Login(lemail=u,lpassword=v)
+            en.save()
+            return redirect('/')
    return render(request,'signin.html')
 
 def my_view(request):
@@ -356,6 +374,7 @@ def my_view(request):
    return render(request,'my_template.html',{'result':result})
 
 def my_view1(request):
+   error_message=None
    try:
       result=10/0
       my_var=None

@@ -1,26 +1,38 @@
 from django.contrib import admin
-from result.models import Login
-from result.models import Contactus
-from result.models import Booking
-from result.models import Payment
-from result.models import Signin
-class Saveenquiry(admin.ModelAdmin):
-    en=('lemail','lpassword')
-admin.site.register(Login,Saveenquiry)
+from result.models import Login, Contactus, Booking, Payment, Signin
 
-class Saveenquiry(admin.ModelAdmin):
-    en=('customer_name','mobile_number','email_id','query_text')
-admin.site.register(Contactus,Saveenquiry)
 
-class Saveenquiry(admin.ModelAdmin):
-    en=('location','destination')
-admin.site.register(Booking,Saveenquiry)
+class LoginAdmin(admin.ModelAdmin):
+    list_display = ('lemail', 'lpassword')
 
-class Saveenquiry(admin.ModelAdmin):
-    en=('name','card','number','expiry','cvv')
-admin.site.register(Payment,Saveenquiry)
 
-class Saveenquiry(admin.ModelAdmin):
-    en=('suname','suemail','supassword')
-admin.site.register(Signin,Saveenquiry)
+admin.site.register(Login, LoginAdmin)
+
+
+class ContactusAdmin(admin.ModelAdmin):
+    list_display = ('customer_name', 'mobile_number', 'email_id', 'query_text')
+
+
+admin.site.register(Contactus, ContactusAdmin)
+
+
+class BookingAdmin(admin.ModelAdmin):
+    list_display = ('location', 'destination')
+
+
+admin.site.register(Booking, BookingAdmin)
+
+
+class PaymentAdmin(admin.ModelAdmin):
+    list_display = ('name', 'card', 'number', 'expiry', 'ccv')
+
+
+admin.site.register(Payment, PaymentAdmin)
+
+
+class SigninAdmin(admin.ModelAdmin):
+    list_display = ('suname', 'suemail', 'supassword')
+
+
+admin.site.register(Signin, SigninAdmin)
 # Register your models here.

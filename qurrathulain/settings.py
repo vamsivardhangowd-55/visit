@@ -58,7 +58,7 @@ ROOT_URLCONF = 'qurrathulain.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': ['template'],
+        'DIRS': [BASE_DIR / 'template'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -85,6 +85,9 @@ DATABASES = {
         'PASSWORD': 'npg_voUcq7r5WwJl',
         'HOST': 'ep-wandering-surf-bikpx82o-pooler.c-5.ap-southeast-1.aws.neon.tech',
         'PORT': 5432,
+        'OPTIONS': {
+            'sslmode': 'require',
+        },
     }
 }
 
