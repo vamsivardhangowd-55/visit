@@ -269,6 +269,7 @@ def contactus(request):
         f= request.POST.get('query_text')
         en=Contactus(customer_name=c,mobile_number=d,email_id=e,query_text=f)
         en.save()
+        return redirect('/')
     return render(request,'contactus.html')
 
 def payment(request):
