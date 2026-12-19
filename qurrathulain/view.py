@@ -344,6 +344,7 @@ def signin(request):
         v= request.POST.get('lpassword')
         en=Login(lemail=u,lpassword=v)
         en.save()
+        return redirect('/')
    return render(request,'signin.html')
 
 def my_view(request):
